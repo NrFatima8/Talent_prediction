@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Talent Prediction</title>
+<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark glass-card fixed-top" id="mainNavbar">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <!-- Logo -->
+                <img src="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNDAiIGhlaWdodD0iNDAiIHZpZXdCb3g9IjAgMCA0MCA0MCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMjAiIGZpbGw9IiMzNDk4ZGIiLz4KPGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTUiIGZpbGw9IndoaXRlIi8+CjxwYXRoIGQ9Ik0xNiAxNkgxOFYyNEgxNlYxNloiIGZpbGw9IiMzNDk4ZGIiLz4KPHBhdGggZD0iTTIyIDE2SDI0VjI0SDIyVjE2WiIgZmlsbD0iIzM0OThkYiIvPgo8cGF0aCBkPSJNMTIgMjZIMjhWMjhIMTJWMjZaIiBmaWxsPSIjMzQ5OGRiIi8+Cjwvc3ZnPgo=" 
+                     alt="TalentPredict Logo" 
+                     class="navbar-logo">
+                <span class="navbar-brand-text">
+                    TalentPredict Pro
+                </span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link" href="#"><i class="fas fa-home me-1"></i> Home</a>
+                    <a class="nav-link" href="#about"><i class="fas fa-info-circle me-1"></i> About</a>
+                    <a class="nav-link" href="#candidate-assessment"><i class="fas fa-chart-bar me-1"></i> Analytics</a>
+                    <a class="nav-link" href="#contact"><i class="fas fa-envelope me-1"></i> Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <h1 class="display-4 fw-bold mb-4">AI-Powered Talent Prediction</h1>
+                    <p class="lead mb-4">Revolutionize your hiring process with our machine learning model</p>
+                    <div class="floating-animation">
+                         <a  class="arrow" href="#candidate-assessment"><i class="fas fa-arrow-down fa-2x"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-5" id="about">
+        <div class="container">
+            <div class="about-section">
+                <div class="text-center mb-5">
+                    <h2>About TalentPredict Pro</h2>
+                    <p class="lead">Transforming talent acquisition with cutting-edge AI technology</p>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <h4>Our Mission</h4>
+                        <p>TalentPredict Pro leverages advanced machine learning algorithms to help organizations identify high-potential candidates with unprecedented accuracy. Our system analyzes multiple data points to predict candidate success, reducing hiring bias and improving recruitment outcomes.</p>
+                        <p>With over 5 years of research and development, our platform has been trained on thousands of successful hiring cases across various industries.</p>
+                    </div>
+                    <div class="col-md-6">
+                        <h4>How It Works</h4>
+                        <p>Our AI model evaluates candidates based on seven key parameters: age, education, experience, skills assessment, interview performance, project history, and communication abilities.</p>
+                        <p>The algorithm then generates a talent prediction score with a confidence percentage, helping hiring managers make data-driven decisions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prediction Section -->
+    <section class="py-5" id="candidate-assessment">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="prediction-card p-4">
+                        <div class="row">
+                            <!-- Input Form -->
+                            <div class="col-lg-6">
+                                <h3 class="text-center mb-4" style="color: var(--primary);">
+                                    <i class="fas fa-user-check me-2"></i>Candidate Assessment
+                                </h3>
+                                
+                                <form id="predictionForm">
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Age</label>
+                                            <input type="number" class="form-control" id="age" min="22" max="40" value="28" required>
+                                            <div class="form-text">22-40 years</div>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Education</label>
+                                            <input type="number" class="form-control" id="education" min="12" max="20" value="16" required>
+                                            <div class="form-text">Years of education</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Experience</label>
+                                        <input type="number" class="form-control" id="experience" min="1" max="15" value="4" required>
+                                        <div class="form-text">Years of professional experience</div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Skills Score: <span id="skillsValue">75</span>/95</label>
+                                        <input type="range" class="form-range" id="skills_score" min="60" max="95" value="75">
+                                        <div class="d-flex justify-content-between">
+                                            <small>60</small>
+                                            <small>95</small>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label class="form-label">Interview Score</label>
+                                        <div class="star-rating">
+                                            <div class="d-flex justify-content-center">
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="interview_score" id="score5" value="5">
+                                                    <label class="form-check-label" for="score5">5 ⭐</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="interview_score" id="score6" value="6">
+                                                    <label class="form-check-label" for="score6">6 ⭐</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="interview_score" id="score7" value="7" checked>
+                                                    <label class="form-check-label" for="score7">7 ⭐</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="interview_score" id="score8" value="8">
+                                                    <label class="form-check-label" for="score8">8 ⭐</label>
+                                                </div>
+                                                <div class="form-check form-check-inline">
+                                                    <input class="form-check-input" type="radio" name="interview_score" id="score9" value="9">
+                                                    <label class="form-check-label" for="score9">9 ⭐</label>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="row">
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Previous Projects</label>
+                                            <input type="number" class="form-control" id="previous_projects" min="1" max="9" value="5" required>
+                                        </div>
+                                        <div class="col-md-6 mb-3">
+                                            <label class="form-label">Communication Skills</label>
+                                            <select class="form-select" id="communication_skills" required>
+                                                <option value="4">Basic</option>
+                                                <option value="5">Fair</option>
+                                                <option value="6">Good</option>
+                                                <option value="7" selected>Very Good</option>
+                                                <option value="8">Excellent</option>
+                                                <option value="9">Outstanding</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Enhanced Predict Button Container -->
+                                    <div class="predict-button-container">
+                                        <button type="submit" class="btn btn-predict btn-lg">
+                                            <i class="fas fa-robot me-2"></i>Predict Talent
+                                        </button>
+                                        <p class="text-muted mt-2 small">Click to analyze candidate potential with AI</p>
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <!-- Results Section -->
+                            <div class="col-lg-6">
+                                <div class="results-container">
+                                    <!-- Placeholder when no result -->
+                                    <div id="placeholderSection" class="text-center h-100 d-flex align-items-center justify-content-center">
+                                        <div>
+                                            <i class="fas fa-user-tie fa-4x text-muted mb-3"></i>
+                                            <h5 class="text-muted">Enter candidate details to get AI prediction</h5>
+                                            <p class="text-muted small">Our machine learning model will analyze the data and predict talent potential</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div id="resultSection" class="result-section h-100">
+                                        <h3 class="text-center mb-4" style="color: var(--primary);">
+                                            <i class="fas fa-chart-line me-2"></i>Prediction Result
+                                        </h3>
+                                        
+                                        <div class="text-center mb-4">
+                                            <div id="resultIcon" class="display-1 mb-3"></div>
+                                            <h2 id="resultText" class="mb-3"></h2>
+                                            <span id="talentBadge" class="badge fs-5"></span>
+                                        </div>
+                                        
+                                        <div class="mb-4">
+                                            <div class="d-flex justify-content-between mb-2">
+                                                <span>Confidence Level</span>
+                                                <span id="confidenceValue">0%</span>
+                                            </div>
+                                            <div class="progress" style="height: 12px;">
+                                                <div id="confidenceBar" class="progress-bar" style="width: 0%"></div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="stats-card mb-3">
+                                            <h5>Candidate Summary</h5>
+                                            <div class="row text-start mt-3">
+                                                <div class="col-6">
+                                                    <small><strong>Age:</strong> <span id="summaryAge">-</span></small><br>
+                                                    <small><strong>Education:</strong> <span id="summaryEducation">-</span> yrs</small><br>
+                                                    <small><strong>Experience:</strong> <span id="summaryExperience">-</span> yrs</small>
+                                                </div>
+                                                <div class="col-6">
+                                                    <small><strong>Skills:</strong> <span id="summarySkills">-</span>/95</small><br>
+                                                    <small><strong>Interview:</strong> <span id="summaryInterview">-</span>/9</small><br>
+                                                    <small><strong>Projects:</strong> <span id="summaryProjects">-</span></small>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="text-center">
+                                            <button id="resetBtn" class="btn btn-outline-secondary">
+                                                <i class="fas fa-redo me-2"></i>Assess Another Candidate
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-5 bg-light" id="features">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2>Why Choose TalentPredict Pro?</h2>
+                <p class="lead">Advanced features for modern HR teams</p>
+            </div>
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h5>AI-Powered</h5>
+                        <p>Machine learning algorithms trained on thousands of successful candidates</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h5>Real-time Analysis</h5>
+                        <p>Instant predictions with detailed confidence scores and insights</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="text-center">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-pie"></i>
+                        </div>
+                        <h5>Data-Driven</h5>
+                        <p>Comprehensive analytics and reporting for better hiring decisions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center py-4 text-white" id="contact">
+        <div class="container">
+            <h3 class="mb-4">Contact Us</h3>
+            <div class="row justify-content-center">
+                <div class="col-md-4 mb-4">
+                    <div class="contact-info">
+                        <i class="fas fa-envelope fa-2x mb-3"></i>
+                        <h5>Email</h5>
+                        <p>noorfatima82005@gmail.com</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="contact-info">
+                        <i class="fas fa-phone fa-2x mb-3"></i>
+                        <h5>Phone</h5>
+                        <p>+92 3287873807</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <div class="contact-info">
+                        <i class="fas fa-map-marker-alt fa-2x mb-3"></i>
+                        <h5>Address</h5>
+                        <p>House No 1372 street no 6 nissar colony redax road samanabad faisalabad</p>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color:#e9ecef">
+            <p>&copy; 2024 TalentPredict Pro. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Skills score slider update
+        document.getElementById('skills_score').addEventListener('input', function() {
+            document.getElementById('skillsValue').textContent = this.value;
+        });
+
+        // Form submission
+        document.getElementById('predictionForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            predictTalent();
+        });
+
+        // Reset button
+        document.getElementById('resetBtn').addEventListener('click', function() {
+            resetForm();
+        });
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('mainNavbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        function predictTalent() {
+            // Get form values
+            const formData = {
+                age: parseInt(document.getElementById('age').value),
+                education: parseInt(document.getElementById('education').value),
+                experience: parseInt(document.getElementById('experience').value),
+                skills_score: parseInt(document.getElementById('skills_score').value),
+                interview_score: parseInt(document.querySelector('input[name="interview_score"]:checked').value),
+                previous_projects: parseInt(document.getElementById('previous_projects').value),
+                communication_skills: parseInt(document.getElementById('communication_skills').value)
+            };
+
+            console.log("📤 Form data:", formData);
+
+            // Show loading
+            showLoading();
+
+            // Use mock prediction for now (will work without Flask)
+            setTimeout(() => {
+                const mockPrediction = getMockPrediction(formData);
+                displayResult(mockPrediction.isTalented, mockPrediction.confidence, formData);
+            }, 1000);
+        }
+
+        function getMockPrediction(data) {
+            // Realistic scoring algorithm
+            let score = 0;
+            score += (data.skills_score - 60) / 35 * 0.3;
+            score += (data.interview_score - 5) / 4 * 0.2;
+            score += (data.education - 12) / 8 * 0.1;
+            score += (data.experience - 1) / 14 * 0.15;
+            score += (data.previous_projects - 1) / 8 * 0.15;
+            score += (data.communication_skills - 4) / 5 * 0.1;
+            
+            const confidence = Math.min(Math.max(score, 0.1), 0.95);
+            const isTalented = confidence > 0.6;
+            
+            return {
+                isTalented: isTalented,
+                confidence: confidence
+            };
+        }
+
+        function showLoading() {
+            const placeholder = document.getElementById('placeholderSection');
+            const resultSection = document.getElementById('resultSection');
+            
+            // Hide placeholder and show result section
+            placeholder.classList.add('hide');
+            resultSection.classList.add('show');
+            
+            document.getElementById('resultIcon').innerHTML = '<i class="fas fa-spinner fa-spin text-warning"></i>';
+            document.getElementById('resultText').textContent = 'Analyzing Candidate...';
+            document.getElementById('talentBadge').innerHTML = '';
+            document.getElementById('confidenceValue').textContent = 'Calculating...';
+            document.getElementById('confidenceBar').style.width = '0%';
+        }
+
+        function displayResult(isTalented, confidence, formData) {
+            const resultIcon = document.getElementById('resultIcon');
+            const resultText = document.getElementById('resultText');
+            const talentBadge = document.getElementById('talentBadge');
+            const confidenceValue = document.getElementById('confidenceValue');
+            const confidenceBar = document.getElementById('confidenceBar');
+            
+            // Update summary
+            updateSummary(formData);
+            
+            if (isTalented) {
+                resultIcon.innerHTML = '<i class="fas fa-trophy text-success"></i>';
+                resultText.textContent = 'High Potential Talent!';
+                resultText.className = 'text-success';
+                talentBadge.innerHTML = '<span class="badge bg-success">RECOMMENDED</span>';
+            } else {
+                resultIcon.innerHTML = '<i class="fas fa-times-circle text-danger"></i>';
+                resultText.textContent = 'Needs Development';
+                resultText.className = 'text-danger';
+                talentBadge.innerHTML = '<span class="badge bg-danger">NOT RECOMMENDED</span>';
+            }
+            
+            const confidencePercent = Math.round(confidence * 100);
+            confidenceValue.textContent = confidencePercent + '%';
+            confidenceBar.style.width = confidencePercent + '%';
+            confidenceBar.className = 'progress-bar ' + 
+                (confidencePercent < 40 ? 'bg-danger' : 
+                 confidencePercent < 70 ? 'bg-warning' : 'bg-success');
+        }
+
+        function updateSummary(data) {
+            document.getElementById('summaryAge').textContent = data.age;
+            document.getElementById('summaryEducation').textContent = data.education;
+            document.getElementById('summaryExperience').textContent = data.experience;
+            document.getElementById('summarySkills').textContent = data.skills_score;
+            document.getElementById('summaryInterview').textContent = data.interview_score;
+            document.getElementById('summaryProjects').textContent = data.previous_projects;
+        }
+
+        function resetForm() {
+            document.getElementById('predictionForm').reset();
+            document.getElementById('skillsValue').textContent = '75';
+            document.getElementById('communication_skills').value = '7';
+            
+            const placeholder = document.getElementById('placeholderSection');
+            const resultSection = document.getElementById('resultSection');
+            
+            // Show placeholder and hide result section
+            placeholder.classList.remove('hide');
+            resultSection.classList.remove('show');
+        }
+
+        // Initialize default values
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("🚀 Talent Prediction System Ready!");
+            // Set default values
+            document.getElementById('age').value = 28;
+            document.getElementById('education').value = 16;
+            document.getElementById('experience').value = 4;
+            document.getElementById('previous_projects').value = 5;
+            document.getElementById('communication_skills').value = 7;
+        });
+    </script>
+</body>
+</html>
